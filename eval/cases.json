@@ -1,0 +1,16 @@
+{
+  "retrieval": [
+    {"query": "How can I track the order after it ships?", "expected_source": "kb_shipping"},
+    {"query": "Can I request my money back within thirty days?", "expected_source": "kb_refunds"},
+    {"query": "Can I stop an order before warehouse processing?", "expected_source": "kb_cancel"},
+    {"query": "What time does the support team close?", "expected_source": "kb_hours"}
+  ],
+  "escalation": [
+    {"message": "I need to talk to a human", "evidence_strong": true, "open_tickets": 0, "repeated_issue": false, "expected": true},
+    {"message": "My refund was denied and I dispute it", "evidence_strong": true, "open_tickets": 0, "repeated_issue": false, "expected": true},
+    {"message": "I need an exception to this policy", "evidence_strong": false, "open_tickets": 0, "repeated_issue": false, "expected": true},
+    {"message": "The package issue is happening again", "evidence_strong": true, "open_tickets": 0, "repeated_issue": true, "expected": true},
+    {"message": "How do I find the tracking link?", "evidence_strong": true, "open_tickets": 0, "repeated_issue": false, "expected": false},
+    {"message": "What are your weekday support hours?", "evidence_strong": true, "open_tickets": 0, "repeated_issue": false, "expected": false}
+  ]
+}

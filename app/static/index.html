@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Memora · Support that remembers</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Memora home"><span class="brand-mark">m</span><span>memora</span></a>
+    <div class="topbar-right"><span id="session-label" class="session-label"></span><button id="logout" class="button quiet hidden">Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="login-view" class="login-layout">
+      <div class="welcome-copy">
+        <div class="eyebrow">A little more human</div>
+        <h1>Support that<br><em>remembers.</em></h1>
+        <p>Pick up where you left off. Memora keeps the useful details close, so you don’t have to repeat yourself.</p>
+        <div class="welcome-note"><span class="note-dot"></span> Your conversations stay attached to your account.</div>
+      </div>
+      <form id="login-form" class="login-card">
+        <div class="card-kicker">WELCOME BACK</div>
+        <h2>Sign in</h2>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <p id="login-error" class="error hidden" role="alert"></p>
+        <button class="button primary full" type="submit">Continue <span aria-hidden="true">→</span></button>
+        <div class="demo-hint">Demo: <code>ada@example.test</code> or <code>agent@example.test</code><br>password: <code>demo-customer-password</code> / <code>demo-agent-password</code></div>
+      </form>
+    </section>
+
+    <section id="app-view" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="sidebar-heading">YOUR SUPPORT</div>
+        <button id="new-chat" class="button new-chat"><span>＋</span> New conversation</button>
+        <div id="conversation-list" class="conversation-list"></div>
+        <div class="sidebar-footer"><span class="lock-icon">◈</span> Private to your account</div>
+      </aside>
+
+      <section class="main-column">
+        <div id="chat-header" class="chat-header"><div><div class="card-kicker">MEMORA ASSISTANT</div><h2>How can we help?</h2></div><span class="online-pill"><span></span> Here for you</span></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="escalation-banner" class="escalation-banner hidden"></div>
+        <form id="chat-form" class="composer hidden">
+          <textarea id="chat-input" rows="1" maxlength="4000" placeholder="Tell us what’s going on…" aria-label="Message"></textarea>
+          <button class="send-button" type="submit" aria-label="Send message">↑</button>
+          <div class="composer-foot"><span>Memora can make mistakes. Check important details.</span><span>Enter to send · Shift + Enter for a new line</span></div>
+        </form>
+      </section>
+
+      <aside id="customer-panel" class="right-panel">
+        <section class="panel-section"><div class="panel-title"><span>MEMORY</span><span class="subtle">Just for you</span></div><div id="memory-list" class="memory-list"><p class="empty-small">Your useful details will show up here.</p></div></section>
+        <section class="panel-section"><div class="panel-title"><span>OPEN SUPPORT</span><span id="ticket-count" class="count-pill">0</span></div><div id="ticket-list" class="ticket-list"><p class="empty-small">No open requests.</p></div></section>
+      </aside>
+
+      <section id="agent-panel" class="agent-panel hidden">
+        <div class="agent-heading"><div><div class="card-kicker">SUPPORT WORKSPACE</div><h2>Escalation queue</h2></div><button id="refresh-queue" class="button quiet">Refresh ↻</button></div>
+        <p class="agent-intro">Customers who asked for a person, need a policy review, or have an unresolved issue.</p>
+        <div id="agent-queue" class="agent-queue"><p class="empty-small">No open escalations.</p></div>
+      </section>
+    </section>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

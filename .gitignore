@@ -1,0 +1,11 @@
+.env
+.venv/
+.runtime-deps/
+.onnx-deps/
+.hf-cache/
+models/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3
+
